@@ -1,0 +1,78 @@
+.gallery-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 40px;
+  box-sizing: border-box;
+  background: #080808;
+}
+
+.wall {
+  position: relative;
+  width: 100%;
+  background: #080808;
+}
+
+.wall-poster {
+  position: absolute;
+  display: block;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+  cursor: pointer;
+  transform-origin: center;
+}
+
+.wall-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+.wall-poster__texts {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wall-poster__text {
+  position: absolute;
+  z-index: 5;
+
+  display: block;
+  width: max-content;
+  max-width: 88%;
+  box-sizing: border-box;
+
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+
+  pointer-events: none;
+}
+
+.gallery-page__share {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.wall-label {
+  position: absolute;
+  z-index: 9000;
+  padding: 6px 10px;
+  font-family: "KoHo", sans-serif;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+  cursor: default;
+  user-select: none;
+  transform: translate(-50%, -50%);
+}

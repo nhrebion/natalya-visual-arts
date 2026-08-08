@@ -1,0 +1,58 @@
+.share-control {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+}
+
+.share-control__button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(216, 189, 125, 0.28);
+  border-radius: 50%;
+  color: rgba(216, 189, 125, 0.74);
+  background: rgba(11, 11, 11, 0.24);
+  cursor: pointer;
+  place-items: center;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.share-control__button svg {
+  width: 17px;
+  height: 17px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+}
+
+.share-control__button:hover,
+.share-control__button:focus-visible {
+  border-color: rgba(216, 189, 125, 0.78);
+  color: #eee8dc;
+  background: rgba(184, 154, 91, 0.1);
+}
+
+.share-control__button:focus-visible {
+  outline: 1px solid #b89a5b;
+  outline-offset: 3px;
+}
+
+.share-control__status {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  padding: 6px 9px;
+  border: 1px solid rgba(216, 189, 125, 0.2);
+  color: rgba(238, 232, 220, 0.84);
+  background: rgba(11, 11, 11, 0.94);
+  font-family: "KoHo", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}

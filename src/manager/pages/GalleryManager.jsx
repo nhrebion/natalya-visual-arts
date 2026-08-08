@@ -1,0 +1,84 @@
+import { useState } from "react";
+import "../styles/gallery-manager.css";
+
+import Wall from "../../components/gallery/Wall";
+import { useGalleryData } from "../../data/galleryStorage";
+import FilmManager from "../components/FilmManager";
+import PosterEditor from "../components/PosterEditor";
+import SeoManager from "../components/SeoManager";
+import ExhibitionsManager from "../components/ExhibitionsManager";
+import SettingsManager from "../components/SettingsManager";
+import PhotoLayoutManager from "../components/PhotoLayoutManager";
+
+const sections = [
+  { id: "exhibitions", icon: "📁", title: "Фото выставки", description: "Название, переводы, афиша и фотографии выбранной выставки." },
+  { id: "hanging", icon: "🖼", title: "Развеска картин", description: "Расположение афиш, фотографий и фильмов на стене." },
+  { id: "films", icon: "🎬", title: "Фильмы", description: "Категории, данные и расположение фильмов." },
+  { id: "seo", icon: "🏷", title: "SEO", description: "Данные сайта для поисковых систем." },
+  { id: "settings", icon: "⚙", title: "Настройки", description: "Общие параметры менеджера и сайта." },
+];
+
+export default function GalleryManager() {
+  const exhibitions = useGalleryData();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [activeSection, setActiveSection] = useState("exhibitions");
+  const [posterSelection, setPosterSelection] = useState(null);
+
+  function openPosterEditor(exhibitionId) {
+    setPosterSelection(exhibitionId);
+    setActiveSection("poster");
+  }
+
+  function renderWorkspace() {
+    switch (activeSection) {
+      case "wall":
+        return <div className="wall-editor"><Wall items={exhibitions} editable onItemDoubleClick={(exhibition) => openPosterEditor(exhibition.id)} /></div>;
+      case "poster":
+        return <PosterEditor initialSelectedId={posterSelection} />;
+      case "photo-layout":
+        return <PhotoLayoutManager onOpenDistribution={() => setActiveSection("exhibitions")} />;
+      case "films":
+        return <FilmManager />;
+      case "exhibitions":
+        return <ExhibitionsManager onOpenPosterEditor={openPosterEditor} />;
+      case "hanging":
+        return (
+          <div className="manager-hanging">
+            <h1>Развеска картин</h1>
+            <p>Выберите, что хотите расположить на виртуальной стене.</p>
+            <div className="manager-hanging__choices">
+              <button type="button" onClick={() => setActiveSection("wall")}>Афиши выставок</button>
+              <button type="button" onClick={() => setActiveSection("photo-layout")}>Фотографии выставок</button>
+              <button type="button" onClick={() => setActiveSection("films")}>Фильмы</button>
+            </div>
+          </div>
+        );
+      case "seo": return <SeoManager />;
+      case "settings": return <SettingsManager />;
+      default: return null;
+    }
+  }
+
+  return (
+    <main className={`manager ${sidebarOpen ? "manager--sidebar-open" : "manager--sidebar-closed"}`}>
+      <aside className="manager-sidebar">
+        <div className="manager-sidebar__header">
+          <h2>Менеджер галереи</h2>
+          <button type="button" className="manager-sidebar__toggle" onClick={() => setSidebarOpen(false)} aria-label="Свернуть панель" title="Свернуть панель">‹</button>
+        </div>
+        <nav className="manager-sidebar__nav">
+          {sections.map((section) => (
+            <div key={section.id} className="manager-sidebar__item">
+              <button type="button" className={`manager-sidebar__button ${activeSection === section.id ? "manager-sidebar__button--active" : ""}`} onClick={() => setActiveSection(section.id)}>
+                <span>{section.icon} {section.title}</span>
+              </button>
+              <span className="manager-sidebar__info" tabIndex="0" aria-label={section.description}>ⓘ<span className="manager-sidebar__tooltip"><strong>Назначение</strong>{section.description}</span></span>
+            </div>
+          ))}
+        </nav>
+      </aside>
+      <button type="button" className={`manager-sidebar__open ${sidebarOpen ? "manager-sidebar__open--hidden" : ""}`} onClick={() => setSidebarOpen(true)} aria-label="Развернуть панель" title="Развернуть панель">›</button>
+      <section className="manager-workspace">{renderWorkspace()}</section>
+    </main>
+  );
+}

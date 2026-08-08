@@ -1,0 +1,247 @@
+body {
+  background: var(--site-background);
+  color: #aaa093;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: var(--site-background);
+  border-bottom: 1px solid rgba(184, 154, 91, 0.13);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1600px;
+  min-height: 72px;
+
+  margin: 0 auto;
+  padding: 0 40px;
+
+  display: grid;
+  grid-template-columns: 120px 1fr 120px;
+  align-items: center;
+}
+
+.logo {
+  justify-self: start;
+
+  font-family: "KoHo", sans-serif;
+  font-size: 29px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.08em;
+
+  color: #b89a5b;
+
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.logo:hover {
+  color: #c7aa6d;
+}
+
+.main-navigation {
+  justify-self: center;
+
+  display: flex;
+  align-items: center;
+  gap: clamp(25px, 3vw, 52px);
+}
+
+.main-navigation a {
+  position: relative;
+
+  padding: 27px 0 25px;
+
+  font-family: "KoHo", sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+
+  color: #8f877d;
+
+  transition: color 0.25s ease;
+}
+
+.main-navigation a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 19px;
+
+  height: 1px;
+
+  background: #b89a5b;
+
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.main-navigation a:hover,
+.main-navigation a.active {
+  color: #b89a5b;
+}
+
+.main-navigation a.active::after {
+  transform: scaleX(1);
+}
+
+.language-switcher {
+  position: relative;
+  justify-self: end;
+}
+
+.language-switcher__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  min-width: 64px;
+  padding: 8px 9px;
+
+  border: 1px solid rgba(184, 154, 91, 0.25);
+  background: transparent;
+
+  font-family: "KoHo", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.09em;
+
+  color: #8f877d;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.language-switcher__toggle:hover,
+.language-switcher__toggle[aria-expanded="true"] {
+  color: var(--site-accent);
+  border-color: rgba(184, 154, 91, 0.65);
+}
+
+.language-switcher__arrow {
+  font-size: 11px;
+  color: #b89a5b;
+}
+
+.language-switcher__menu {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  min-width: 64px;
+  padding: 6px;
+  border: 1px solid rgba(184, 154, 91, 0.25);
+  background: rgba(11, 11, 11, 0.98);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+}
+
+.language-switcher__menu button {
+  padding: 8px 10px;
+  border: 0;
+  font-family: "KoHo", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.09em;
+  color: #756e66;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.language-switcher__menu button:hover,
+.language-switcher__menu button:focus-visible,
+.language-switcher__menu button.is-active {
+  color: #b89a5b;
+  background: rgba(184, 154, 91, 0.08);
+}
+
+main {
+  min-height: calc(100vh - 132px);
+}
+
+footer {
+  min-height: 60px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 40px;
+
+  border-top: 1px solid rgba(184, 154, 91, 0.12);
+
+  font-family: "KoHo", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+
+  color: #665f57;
+}
+
+@media (max-width: 900px) {
+  .header-inner {
+    min-height: 68px;
+    grid-template-columns: auto 1fr auto;
+    padding: 0 24px;
+  }
+
+  .main-navigation {
+    gap: 18px;
+  }
+
+  .main-navigation a {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .language-switcher__toggle,
+  .language-switcher__menu button {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-inner {
+    grid-template-columns: auto auto;
+  }
+
+  .main-navigation {
+    display: none;
+  }
+
+  .language-switcher {
+    grid-column: 2;
+  }
+}
+
+.logo,
+.main-navigation a:hover,
+.main-navigation a.active,
+.language-switcher__toggle:hover,
+.language-switcher__toggle[aria-expanded="true"],
+.language-switcher__arrow,
+.language-switcher__menu button:hover,
+.language-switcher__menu button:focus-visible,
+.language-switcher__menu button.is-active {
+  color: var(--site-accent);
+}
+
+.main-navigation a::after {
+  background: var(--site-accent);
+}

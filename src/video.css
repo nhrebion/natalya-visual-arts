@@ -1,0 +1,300 @@
+.films-page {
+  min-height: calc(100vh - 90px);
+  padding: 54px 40px 90px;
+  background: #0b0b0b;
+  color: #eee8dc;
+}
+
+.films-page__header {
+  position: relative;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.films-page__title {
+  margin: 0;
+  font-family: "KoHo", sans-serif;
+  font-size: clamp(46px, 5.4vw, 82px);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b89a5b;
+}
+
+.films-page__wall {
+  position: relative;
+  width: min(1180px, 100%);
+  height: 720px;
+  margin: 55px auto 0;
+}
+
+.films-page__card {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border-radius: 0;
+  color: inherit;
+  text-decoration: none;
+  background: #151515;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.32),
+    0 3px 10px rgba(0, 0, 0, 0.24);
+  transform-origin: center;
+  transition:
+    transform 700ms ease,
+    box-shadow 700ms ease;
+}
+
+.films-page__card--beyond {
+  top: 190px;
+  left: 6%;
+  width: 35%;
+  height: 244px;
+  transform: rotate(-0.7deg);
+}
+
+.films-page__card--art {
+  top: 0;
+  right: 5%;
+  width: 50%;
+  height: 385px;
+  transform: rotate(0.45deg);
+}
+
+.films-page__card--in-focus {
+  top: 490px;
+  left: 25%;
+  width: 46%;
+  height: 250px;
+  transform: rotate(-0.25deg);
+}
+
+.films-page__image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+
+  filter:
+    brightness(0.82)
+    contrast(0.88)
+    saturate(0.82);
+
+  transition:
+    transform 1100ms ease,
+    filter 800ms ease;
+}
+
+.films-page__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.02) 12%,
+      rgba(0, 0, 0, 0.14) 48%,
+      rgba(0, 0, 0, 0.72) 100%
+    );
+  transition: background 700ms ease;
+}
+
+.films-page__content {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 24px 28px 26px;
+}
+
+.films-page__card-title {
+  margin: 0;
+  font-family: "KoHo", sans-serif;
+  font-size: clamp(34px, 3.4vw, 54px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: #d8bd7d;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.68);
+}
+
+.films-page__description {
+  width: min(58%, 420px);
+  margin: 12px 0 0;
+  font-family: "KoHo", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.42;
+  letter-spacing: 0.03em;
+  color: rgba(245, 239, 226, 0.9);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.62);
+}
+
+.films-page__card:hover .films-page__image,
+.films-page__card:focus-visible .films-page__image {
+  transform: scale(1.045);
+
+  filter:
+    brightness(1)
+    contrast(1)
+    saturate(1);
+}
+
+.films-page__card--beyond:hover,
+.films-page__card--beyond:focus-visible {
+  transform: rotate(-0.7deg) translateY(-7px) scale(1.015);
+}
+
+.films-page__card--art:hover,
+.films-page__card--art:focus-visible {
+  transform: rotate(0.45deg) translateY(-7px) scale(1.015);
+}
+
+.films-page__card--in-focus:hover,
+.films-page__card--in-focus:focus-visible {
+  transform: rotate(-0.25deg) translateY(-7px) scale(1.015);
+}
+
+.films-page__card:hover .films-page__image,
+.films-page__card:focus-visible .films-page__image {
+  transform: scale(1.045);
+  filter: brightness(1.24) contrast(0.98);
+}
+
+.films-page__card:hover .films-page__shade,
+.films-page__card:focus-visible .films-page__shade {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 12%,
+      rgba(0, 0, 0, 0.1) 48%,
+      rgba(0, 0, 0, 0.66) 100%
+    );
+}
+
+.films-page__card:focus-visible {
+  outline: 1px solid #b89a5b;
+  outline-offset: 5px;
+}
+
+@media (max-width: 900px) {
+  .films-page {
+    padding: 42px 24px 70px;
+  }
+
+  .films-page__wall {
+    height: 640px;
+    margin-top: 42px;
+  }
+
+  .films-page__title {
+    font-size: clamp(42px, 7vw, 68px);
+  }
+
+  .films-page__card--beyond {
+    left: 2%;
+    width: 34%;
+    height: 260px;
+  }
+
+  .films-page__card--art {
+    top: 65px;
+    right: 0;
+    width: 57%;
+    height: 240px;
+  }
+
+  .films-page__card--in-focus {
+    top: 350px;
+    left: 18%;
+    width: 65%;
+    height: 225px;
+  }
+
+  .films-page__card-title {
+    font-size: clamp(30px, 4.7vw, 44px);
+  }
+
+  .films-page__description {
+    width: min(64%, 360px);
+    font-size: 15px;
+  }
+}
+.films-page__card--art .films-page__card-title {
+  font-size: clamp(60px, 8vw, 110px);
+  line-height: 0.9;
+}
+@media (max-width: 650px) {
+  .films-page {
+    padding: 34px 18px 60px;
+  }
+
+  .films-page__title {
+    font-size: clamp(40px, 13vw, 58px);
+  }
+
+  .films-page__wall {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: auto;
+    margin-top: 34px;
+  }
+
+  .films-page__card,
+  .films-page__card--beyond,
+  .films-page__card--art,
+  .films-page__card--in-focus {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: 100%;
+    height: 230px;
+    border-radius: 0;
+    transform: none;
+  }
+
+  .films-page__card--beyond {
+    width: 72%;
+    align-self: flex-start;
+  }
+
+  .films-page__card--art {
+    width: 92%;
+    align-self: flex-end;
+  }
+
+  .films-page__card--in-focus {
+    width: 86%;
+    align-self: center;
+  }
+
+  .films-page__card:hover,
+  .films-page__card:focus-visible,
+  .films-page__card--beyond:hover,
+  .films-page__card--art:hover,
+  .films-page__card--in-focus:hover {
+    transform: translateY(-4px);
+  }
+
+  .films-page__content {
+    padding: 20px;
+  }
+
+  .films-page__card-title {
+    font-size: clamp(30px, 9vw, 42px);
+  }
+
+  .films-page__description {
+    width: min(76%, 320px);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+.films-page__share {
+  position: absolute;
+  top: 4px;
+  right: 0;
+}

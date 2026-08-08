@@ -1,0 +1,60 @@
+{
+  "identity": {
+    "author": "Natalya Hrebionka",
+    "logo": "NH"
+  },
+  "appearance": {
+    "background": "#0b0b0b",
+    "accent": "#b89a5b",
+    "text": "#f2f2f2"
+  },
+  "home": {
+    "image": "/images/home/home-hero.webp",
+    "imagePosition": "center"
+  },
+  "films": {
+    "covers": {
+      "beyond": "/images/films/categories/beyond.webp?v=1785917414179",
+      "art": "/images/films/categories/art.webp?v=1785884893438",
+      "in-focus": "/images/films/categories/in-focus.webp?v=1785887105659"
+    },
+    "posters": {
+      "beyond": {
+        "x": 4.4,
+        "y": 171,
+        "width": 35,
+        "height": 244,
+        "rotation": -0.7
+      },
+      "art": {
+        "x": 48.5,
+        "y": 25,
+        "width": 44,
+        "height": 339,
+        "rotation": 0.45
+      },
+      "in-focus": {
+        "x": 29.5,
+        "y": 470,
+        "width": 46,
+        "height": 250,
+        "rotation": -0.25
+      }
+    }
+  },
+  "navigation": {
+    "gallery": true,
+    "films": true,
+    "cooperation": true
+  },
+  "languages": {
+    "default": "en",
+    "enabled": [
+      "cs",
+      "de",
+      "en",
+      "ru",
+      "uk"
+    ]
+  }
+}
