@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "../styles/gallery-manager.css";
 
 import Wall from "../../components/gallery/Wall";
@@ -26,6 +26,7 @@ export default function GalleryManager() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [activeSection, setActiveSection] = useState("exhibitions");
   const [posterSelection, setPosterSelection] = useState(null);
+  const posterLayoutRef = useRef(null);
 
   function openPosterEditor(exhibitionId) {
     setPosterSelection(exhibitionId);
@@ -33,6 +34,7 @@ export default function GalleryManager() {
   }
 
   async function persistPosterLayout(nextLayout) {
+    posterLayoutRef.current = nextLayout;
     const nextExhibitions = exhibitions.map((exhibition) =>
       nextLayout[exhibition.id]
         ? {
@@ -59,10 +61,32 @@ export default function GalleryManager() {
     }
   }
 
+  function handleSavePosterLayout() {
+    if (posterLayoutRef.current) {
+      void persistPosterLayout(posterLayoutRef.current);
+    }
+  }
+
   function renderWorkspace() {
     switch (activeSection) {
       case "wall":
-        return <div className="wall-editor"><Wall items={exhibitions} editable onLayoutChange={persistPosterLayout} onItemDoubleClick={(exhibition) => openPosterEditor(exhibition.id)} /></div>;
+        return (
+          <div className="wall-editor wall-editor--posters">
+            <button
+              type="button"
+              className="wall-editor__save"
+              onClick={handleSavePosterLayout}
+            >
+              Сохранить
+            </button>
+            <Wall
+              items={exhibitions}
+              editable
+              onLayoutChange={persistPosterLayout}
+              onItemDoubleClick={(exhibition) => openPosterEditor(exhibition.id)}
+            />
+          </div>
+        );
       case "poster":
         return <PosterEditor initialSelectedId={posterSelection} />;
       case "photo-layout":

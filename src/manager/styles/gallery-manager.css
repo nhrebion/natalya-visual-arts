@@ -225,6 +225,30 @@
   min-height: 100%;
 }
 
+.wall-editor--posters {
+  position: relative;
+  padding-top: 54px;
+}
+
+.wall-editor__save {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  z-index: 10001;
+  min-width: 128px;
+  padding: 10px 18px;
+  border: 1px solid #555;
+  background: #1d1d1d;
+  color: #eee8dc;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wall-editor__save:hover {
+  background: #2b2b2b;
+  border-color: #b89a5b;
+}
+
 .wall {
   position: relative;
   width: 100%;
