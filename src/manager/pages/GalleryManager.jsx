@@ -2,7 +2,10 @@ import { useState } from "react";
 import "../styles/gallery-manager.css";
 
 import Wall from "../../components/gallery/Wall";
-import { useGalleryData } from "../../data/galleryStorage";
+import {
+  publishGalleryData,
+  useGalleryData,
+} from "../../data/galleryStorage";
 import FilmManager from "../components/FilmManager";
 import PosterEditor from "../components/PosterEditor";
 import SeoManager from "../components/SeoManager";
@@ -29,10 +32,37 @@ export default function GalleryManager() {
     setActiveSection("poster");
   }
 
+  async function persistPosterLayout(nextLayout) {
+    const nextExhibitions = exhibitions.map((exhibition) =>
+      nextLayout[exhibition.id]
+        ? {
+            ...exhibition,
+            poster: {
+              ...exhibition.poster,
+              ...nextLayout[exhibition.id],
+            },
+          }
+        : exhibition
+    );
+
+    // Keep the local manager and public pages on the same data snapshot.
+    publishGalleryData(nextExhibitions);
+
+    try {
+      await fetch("/api/gallery-materials", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nextExhibitions),
+      });
+    } catch (error) {
+      console.error("Не удалось сохранить расположение афиш в проект:", error);
+    }
+  }
+
   function renderWorkspace() {
     switch (activeSection) {
       case "wall":
-        return <div className="wall-editor"><Wall items={exhibitions} editable onItemDoubleClick={(exhibition) => openPosterEditor(exhibition.id)} /></div>;
+        return <div className="wall-editor"><Wall items={exhibitions} editable onLayoutChange={persistPosterLayout} onItemDoubleClick={(exhibition) => openPosterEditor(exhibition.id)} /></div>;
       case "poster":
         return <PosterEditor initialSelectedId={posterSelection} />;
       case "photo-layout":
