@@ -26,6 +26,7 @@ export default function GalleryManager() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [activeSection, setActiveSection] = useState("exhibitions");
   const [posterSelection, setPosterSelection] = useState(null);
+  const [posterSaveStatus, setPosterSaveStatus] = useState("saved");
   const posterLayoutRef = useRef(null);
 
   function openPosterEditor(exhibitionId) {
@@ -35,6 +36,7 @@ export default function GalleryManager() {
 
   async function persistPosterLayout(nextLayout) {
     posterLayoutRef.current = nextLayout;
+    setPosterSaveStatus("saving");
     const nextExhibitions = exhibitions.map((exhibition) =>
       nextLayout[exhibition.id]
         ? {
@@ -51,20 +53,30 @@ export default function GalleryManager() {
     publishGalleryData(nextExhibitions);
 
     try {
-      await fetch("/api/gallery-materials", {
+      const response = await fetch("/api/gallery-materials", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(nextExhibitions),
       });
+
+      if (!response.ok) {
+        throw new Error("Не удалось сохранить расположение афиш.");
+      }
+
+      setPosterSaveStatus("saved");
     } catch (error) {
       console.error("Не удалось сохранить расположение афиш в проект:", error);
+      setPosterSaveStatus("error");
     }
   }
 
   function handleSavePosterLayout() {
     if (posterLayoutRef.current) {
       void persistPosterLayout(posterLayoutRef.current);
+      return;
     }
+
+    setPosterSaveStatus("saved");
   }
 
   function renderWorkspace() {
@@ -76,9 +88,17 @@ export default function GalleryManager() {
               type="button"
               className="wall-editor__save"
               onClick={handleSavePosterLayout}
+              disabled={posterSaveStatus === "saving"}
             >
-              Сохранить
+              {posterSaveStatus === "saving" && "Сохранение…"}
+              {posterSaveStatus === "saved" && "Сохранить"}
+              {posterSaveStatus === "error" && "Повторить сохранение"}
             </button>
+            <span className={`wall-editor__save-status wall-editor__save-status--${posterSaveStatus}`} aria-live="polite">
+              {posterSaveStatus === "saving" && "Сохранение…"}
+              {posterSaveStatus === "saved" && "Сохранено"}
+              {posterSaveStatus === "error" && "Не удалось сохранить"}
+            </span>
             <Wall
               items={exhibitions}
               editable

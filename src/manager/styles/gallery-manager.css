@@ -249,6 +249,27 @@
   border-color: #b89a5b;
 }
 
+.wall-editor__save:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.wall-editor__save-status {
+  position: absolute;
+  top: 22px;
+  right: 142px;
+  color: #91c79a;
+  font-size: 14px;
+}
+
+.wall-editor__save-status--saving {
+  color: #c9b57d;
+}
+
+.wall-editor__save-status--error {
+  color: #d99595;
+}
+
 .wall {
   position: relative;
   width: 100%;
