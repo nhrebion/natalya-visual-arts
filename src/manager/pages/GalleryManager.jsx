@@ -102,6 +102,7 @@ export default function GalleryManager() {
             <Wall
               items={exhibitions}
               editable
+              useStoredLayout={false}
               onLayoutChange={persistPosterLayout}
               onItemDoubleClick={(exhibition) => openPosterEditor(exhibition.id)}
             />

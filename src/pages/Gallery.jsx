@@ -24,6 +24,7 @@ export default function Gallery() {
       <Wall
         items={localizedExhibitions}
         onItemClick={handleOpenExhibition}
+        useStoredLayout={false}
       />
     </main>
   );
